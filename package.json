@@ -12,7 +12,7 @@
   "packageManager": "pnpm@11.2.2",
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
-    "@google/clasp": "2.5.0",
+    "@google/clasp": "3.4.1",
     "@types/google-apps-script": "1.0.100"
   }
 }
