@@ -1,0 +1,34 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # pnpm のバージョンは package.json の packageManager に従う
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # biome の lint と format を、書き換えずに検査だけする
+      - name: Biome
+        run: pnpm exec biome ci .
+
+      # clasp はデプロイ用ワークフローで使う。認証なしで起動できるかだけ確かめる
+      - name: clasp starts
+        run: pnpm exec clasp --version
