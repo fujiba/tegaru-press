@@ -13,6 +13,6 @@
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
     "@google/clasp": "3.4.1",
-    "@types/google-apps-script": "1.0.100"
+    "@types/google-apps-script": "2.0.19"
   }
 }
